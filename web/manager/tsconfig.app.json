@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "preserve", "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"], "strict": true, "experimentalDecorators": true,
+    "skipLibCheck": true, "isolatedModules": true, "useDefineForClassFields": false,
+    "outDir": "../../../target/angular-types"
+  },
+  "angularCompilerOptions": {"strictTemplates": true},
+  "files": ["src/main.ts"], "include": ["src/**/*.ts"]
+}

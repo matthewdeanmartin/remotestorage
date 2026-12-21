@@ -1,0 +1,8 @@
+# Host builds are the default. The firmware build picks the Xtensa target
+# explicitly (make firmware -> miniframework/tools/build-firmware.sh).
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+rustflags = ["--cfg", "espidf_time64"]
+
+[env]
+MCU = "esp32s3"

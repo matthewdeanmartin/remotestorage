@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "manager": {
+      "projectType": "application",
+      "root": "web/manager",
+      "sourceRoot": "web/manager/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "web/dist/manager",
+            "index": "web/manager/src/index.html",
+            "browser": "web/manager/src/main.ts",
+            "tsConfig": "web/manager/tsconfig.app.json",
+            "baseHref": "/ui/",
+            "styles": ["web/manager/src/styles.css"]
+          },
+          "configurations": { "production": { "optimization": {"scripts":true,"styles":{"minify":true,"inlineCritical":false},"fonts":false}, "outputHashing": "all", "budgets": [{"type":"initial","maximumWarning":"600kB","maximumError":"800kB"}] } },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}

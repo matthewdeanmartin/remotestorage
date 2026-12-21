@@ -1,0 +1,92 @@
+[package]
+name = "household-remotestorage"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+description = "Household remoteStorage server on miniframework"
+default-run = "remotestorage"
+build = "build.rs"
+
+[features]
+default = ["desktop"]
+desktop = []
+# The ESP32-S3 firmware (`make firmware`): HTTPS + HTTP/2, NVS records,
+# FAT blobs, the manager bundled into flash.
+esp32 = [
+    "miniframework/esp32",
+    "miniframework/coredump",
+    "miniframework/tls",
+    "miniframework/http2",
+    "ops",
+    "dep:esp-idf-svc",
+    "dep:embuild",
+    "bundled-web",
+]
+# Capacity checks in `/.well-known/ops/health` (the SRE bot's view).
+ops = ["miniframework/ops"]
+# Serve the Angular manager from the binary (`make bundle-web` first)
+# instead of from web/dist on disk.
+bundled-web = []
+
+[dependencies]
+shoji-ui = { path = "../microcontroller/thumbos/shoji-ui" }
+shoji-model = { path = "../microcontroller/thumbos/shoji-model" }
+miniframework = { path = "../microcontroller/miniframework/crates/miniframework", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+pbkdf2 = "0.12"
+subtle = "2"
+getrandom = "0.2"
+base64 = "0.22"
+url = "2"
+percent-encoding = "2"
+httpdate = "1"
+mime = "0.3"
+log = "0.4"
+crc32fast = "1.4"
+
+[target.'cfg(not(target_os = "espidf"))'.dependencies]
+miniframework = { path = "../microcontroller/miniframework/crates/miniframework", default-features = false, features = ["desktop-tls"] }
+fs2 = "0.4"
+httparse = "1.10"
+ctrlc = "3"
+
+# The app depends on esp-idf-svc directly (not only through miniframework)
+# so its build script receives ESP-IDF's link arguments.
+[target.'cfg(target_os = "espidf")'.dependencies]
+esp-idf-svc = { version = "=0.52.1", optional = true, features = ["experimental"] }
+
+[build-dependencies]
+embuild = { version = "0.33", optional = true, features = ["espidf"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "remotestorage"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "remotestorage-esp32"
+path = "src/bin/esp32.rs"
+required-features = ["esp32"]
+
+[package.metadata.esp-idf-sys]
+esp_idf_version = "v5.5.3"
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]
+
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/mdns", version = "1.8.2" }
+bindings_header = "src/mdns_bindings.h"

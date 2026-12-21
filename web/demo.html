@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="modulepreload" href="/mini-client.js"><title>Household notes sync demo</title>
+<style>body{font:18px system-ui;max-width:48rem;margin:3rem auto;padding:1rem;background:#f4f6f3;color:#17362b}label{display:block}input,textarea,button{font:inherit;padding:.5rem;margin:.4rem}textarea{width:90%;height:10rem}output{display:block;white-space:pre-wrap}a{color:#175e4b}</style>
+<h1>Notes that follow you</h1><p>Open this page in two browsers. Connect each to the same household account, then save in one and load in the other. This small demo uses the standard HTTP API with PKCE.</p>
+<section id="launch-confirm" hidden><h2>Connect the suggested storage?</h2><p>This dashboard suggests <strong id="launch-account"></strong>. Connecting will ask for your permission to use notes storage.</p><button id="confirm-storage">Continue with this storage</button><button id="cancel-storage">Cancel launch</button></section>
+<label>Household username <input id="username" autocomplete="username"></label><button id="connect">Connect storage</button>
+<label>Your note <textarea id="note"></textarea></label><button id="load">Load latest</button><button id="save">Save note</button><button id="disconnect">Disconnect this browser</button>
+<output id="status" role="status">Connect your storage to begin.</output><p><a id="account-link" href="http://127.0.0.10:8100/account">Manage app permissions</a></p>
+<script type="module" src="/demo.js"></script></html>
