@@ -3,9 +3,21 @@
 /node_modules/
 /test-results/
 /playwright-report/
-/.env
+.env
+.env.*
+!.env.example
 __pycache__/
 /web/dist/
 /.angular/
 /.embuild/
-/certs/*.key
+
+# Private keys and certificate bundles
+*.key
+*.key.*
+*.pem
+*.p12
+*.pfx
+/certs/*
+!/certs/household-ca.crt
+!/certs/household-ca.der
+!/certs/remotestorage.crt
