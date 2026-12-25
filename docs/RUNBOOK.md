@@ -46,7 +46,8 @@ mismatch; never override `CONFIRM_MAC` to get past that.
 | `make board-data-backup PORT=COMn` | **~80 s outage** | copies records + documents to `.local/board-backups/` |
 | `make board-data-restore PORT=COMn STAMP=…` | **replaces all data** | puts a data backup back |
 | `make firmware` | nothing | builds the image (no board access) |
-| `make firmware-update PORT=COMn` | **~45 s outage** | new app; keeps all data |
+| `make update PORT=COMn` | **~2 min outage** (~45 s with `NO_SAVE=1`) | new app; keeps all data; saves the old app on the PC first |
+| `make undo PORT=COMn` | ~45 s outage | puts back the app the last update replaced |
 | `make flash PORT=COMn ERASE_EVERYTHING=yes` | **erases everything** | first install / rebuild from scratch only |
 
 Find the port: Git Bash `powershell.exe -NoProfile -Command "Get-CimInstance
@@ -191,7 +192,7 @@ Then run `make board-check`.
 make check                           # desktop gate: must pass first
 make firmware                        # build; no board access
 make board-data-backup PORT=COMn     # safety copy
-make firmware-update PORT=COMn       # ~20 s write + restart; data kept
+make update PORT=COMn       # saves the old app, writes the new one, restarts; data kept
 make board-check
 ```
 

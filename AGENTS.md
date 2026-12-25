@@ -15,8 +15,8 @@ errors, Rust unit/integration tests, real HTTP/restart conformance smoke,
 remoteStorage.js interoperability, and browser tests. Keep the protocol
 matrix and sprint evidence current. Run it before every firmware build.
 
-The sibling framework is a path dependency. Avoid altering it: there is
-unrelated work in progress. Protocol responses must preserve opaque bytes
+The sibling framework is a path dependency that fifteen apps share. A change
+there needs their tests too (see its AGENTS.md). Protocol responses must preserve opaque bytes
 and strong ETags; never apply dynamic gzip to stored documents.
 
 ## The board
@@ -31,6 +31,9 @@ before any board work.
 - `make flash` erases everything, household documents included. A firmware
   update must keep the `rsdb` and `storage` partitions: write only the app
   slot (see the runbook), never `erase-flash`.
+- `make update PORT=COMn` installs only the app and saves the old one;
+  `make undo` puts it back. Shared commands:
+  [board guide](../microcontroller/miniframework/docs/BOARDS.md).
 - Never touch other household boards (ops-api.local is also an N16R8; check
   the MAC every time). `make flash` refuses a MAC mismatch.
 - Never create a certificate authority. `make certs` uses the household CA.
