@@ -35,8 +35,10 @@ test('two independent browsers sync and detect concurrent edits; revoke denies a
     await expect(second.getByLabel('Your note')).toHaveValue('A shared household note 🌍');
     await second.screenshot({ path: 'test-results/household-demo.png', fullPage: true });
     await first.getByLabel('Your note').fill('A newer edit');
+    // The status still says "Saved." from the first save: wait for the reply.
+    const saved = first.waitForResponse((r) => r.request().method() === 'PUT');
     await first.getByRole('button', { name: 'Save note' }).click();
-    await expect(first.getByRole('status')).toContainText('Saved.');
+    expect((await saved).ok()).toBe(true);
     await second.getByLabel('Your note').fill('Stale edit');
     await second.getByRole('button', { name: 'Save note' }).click();
     await expect(second.getByRole('status')).toContainText('Another device changed');

@@ -106,12 +106,8 @@ flash:
 	  0x0 $(FIRMWARE_OUT)/bootloader.bin 0x8000 $(FIRMWARE_OUT)/partition-table.bin \
 	  0x10000 $(FIRMWARE_OUT)/remotestorage-esp32.bin
 
-# Routine update over USB: writes only the app (ota_0) and clears the boot
-# selection so ota_0 runs. NVS, rsdb records and storage documents are kept.
-firmware-update: check-mac
-	$(ESPTOOL) --chip esp32s3 --port $(PORT) --baud $(BAUD) --before default-reset --after no-reset erase-region 0x610000 0x2000
-	$(ESPTOOL) --chip esp32s3 --port $(PORT) --baud $(BAUD) --before no-reset $(AFTER) write-flash \
-	  --flash-mode dio --flash-size 16MB 0x10000 $(FIRMWARE_OUT)/remotestorage-esp32.bin
+# The name the runbook used before `make update` was the same everywhere.
+firmware-update: update
 
 # Raw copy of the household data (rsdb records + storage documents), taken
 # with the app stopped (the chip is in its loader while reading), then restarted.
@@ -143,3 +139,10 @@ board-check:
 
 board-perf:
 	node scripts/board-perf.mjs
+
+# The same board commands as every other app: image-check, update, relayout, probe.
+MINIFRAMEWORK ?= ../microcontroller/miniframework
+BOARD_REGISTRY := boards.py
+BOARD ?= s3
+BOARD_LOCAL := .local
+include $(MINIFRAMEWORK)/tools/board.mk

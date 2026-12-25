@@ -91,6 +91,8 @@ fn main() {
 
 fn run() -> Result<(), esp::Error> {
     esp::init();
+    // boardsafe refuses to install an image without this board's marker.
+    esp::board_marker("REMOTESTORAGE-BOARD:s3:remotestorage.local;");
     let peripherals = Peripherals::take()?;
     let limits = mux::Limits {
         // Browsers and remoteStorage.js keep HTTP/2 connections open; the
