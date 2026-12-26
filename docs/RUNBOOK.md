@@ -364,3 +364,8 @@ manager links on both origins.
 Built against the current sibling miniframework after the complete desktop gate passed. The app now includes a paged Shoji view on the manager origin. Hardware on COM25 matched `a4:cb:8f:d3:60:38`. Both checksums in `.local/board-backups/data-20261219T185911Z.sha256` verified before the update. The normal firmware-update target cleared boot selection and wrote the application at 0x10000. No data partitions were written by the updater.
 
 Build `20261219185709` was 2,413,008 bytes. SHA-256 `4dbfe5d7bd2b20e663f85b4b4d3cb852541712a8db602274097f9ad06ffeac5e`. The flash hash verified. The store opened in 427 ms with zero accounts, zero documents and no stale blobs. No FAT formatting was observed. Live checks passed 15/15 with healthy ops status, including the unauthenticated Shoji 401. The native Windows probe verified HTTPS and the version advertisement. The owner still needs to create the first administrator through Angular. Authenticated read/write and conflict tests used the temporary desktop store.
+
+### 2026-12-25: latest framework
+
+Household data backed up first (`20261226T040022Z`). App-only update over COM25, app `75bcfe6513`, framework `460d20df33`,
+2,425,456 bytes. `make board-check` passed, without the signed-in round trip.
